@@ -254,7 +254,10 @@ void eLabel::createScrollPixmap() {
 	int visibleW = std::max(1, size().width() - m_padding.x() - m_padding.width());
 	int visibleH = std::max(1, size().height() - m_padding.y() - m_padding.height());
 
-	int w = std::max(m_text_size.width(), size().width());
+	// Vertical scrolling wraps at the visible width (as calculated in setText), so render the cache
+	// with that width; right aligned (e.g. RTL) lines would otherwise end under the right padding.
+	bool vertical = m_scroll_config.direction == eScrollConfig::scrollTop || m_scroll_config.direction == eScrollConfig::scrollBottom;
+	int w = vertical ? visibleW : std::max(m_text_size.width(), size().width());
 	int h = std::max(m_text_size.height(), size().height());
 
 	eSize s = eSize(w, h);
